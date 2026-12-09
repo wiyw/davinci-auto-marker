@@ -19,9 +19,11 @@ SECTION_LABELS: tuple[str, ...] = ("intro", "buildup", "drop", "breakdown")
 
 STEMS_INSTALL_HINT = (
     "Stem isolation needs the optional 'demucs' extra. Install it with:\n"
-    "  uv add 'beat-edl[stems]'\n"
+    "  uv add 'davinci-auto-marker[stems]'\n"
     "or run:\n"
-    "  uvx --from 'beat-edl[stems]' beat-edl --stems ..."
+    '  uvx --from "davinci-auto-marker[stems] @ '
+    'git+https://github.com/wiyw/davinci-auto-marker" '
+    "davinci-auto-marker --stems ..."
 )
 
 

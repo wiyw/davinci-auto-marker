@@ -20,47 +20,6 @@ wheels = [
 ]
 
 [[package]]
-name = "beat-edl"
-version = "0.2.0"
-source = { editable = "." }
-dependencies = [
-    { name = "librosa" },
-    { name = "numpy" },
-    { name = "opentimelineio" },
-    { name = "rich" },
-    { name = "soundfile" },
-]
-
-[package.optional-dependencies]
-stems = [
-    { name = "demucs", version = "4.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
-    { name = "demucs", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "demucs", marker = "extra == 'stems'", specifier = ">=4.0.0" },
-    { name = "librosa", specifier = ">=1.0.1" },
-    { name = "numpy", specifier = ">=2.5.5" },
-    { name = "opentimelineio", specifier = ">=0.18.1" },
-    { name = "rich", specifier = ">=15.0.0" },
-    { name = "soundfile", specifier = ">=0.14.0" },
-]
-provides-extras = ["stems"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
-]
-
-[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -356,6 +315,47 @@ nvrtc = [
 ]
 nvtx = [
     { name = "nvidia-nvtx", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+]
+
+[[package]]
+name = "davinci-auto-marker"
+version = "0.2.0"
+source = { editable = "." }
+dependencies = [
+    { name = "librosa" },
+    { name = "numpy" },
+    { name = "opentimelineio" },
+    { name = "rich" },
+    { name = "soundfile" },
+]
+
+[package.optional-dependencies]
+stems = [
+    { name = "demucs", version = "4.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
+    { name = "demucs", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "demucs", marker = "extra == 'stems'", specifier = ">=4.0.0" },
+    { name = "librosa", specifier = ">=1.0.1" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "opentimelineio", specifier = ">=0.18.1" },
+    { name = "rich", specifier = ">=15.0.0" },
+    { name = "soundfile", specifier = ">=0.14.0" },
+]
+provides-extras = ["stems"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.6" },
 ]
 
 [[package]]

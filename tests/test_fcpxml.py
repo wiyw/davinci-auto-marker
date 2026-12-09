@@ -50,7 +50,7 @@ def test_fcpxml_structure_and_markers(click_track, tmp_path: Path) -> None:
     note = markers_xml[0].find("note")
     assert note is not None
     assert note.text is not None
-    assert note.text.startswith("beat-edl:")
+    assert note.text.startswith("davinci-auto-marker:")
 
     expected_time = Fraction(seconds_to_frames(markers[0].time, 30.0), 30)
     expected_text = (

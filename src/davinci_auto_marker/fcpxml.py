@@ -123,7 +123,7 @@ def build_fcpxml(
             },
         )
         note = ET.SubElement(marker_element, "note")
-        note.text = f"beat-edl:{marker.color}:{marker.section}"
+        note.text = f"davinci-auto-marker:{marker.color}:{marker.section}"
 
     ET.indent(root, space="  ")
     body = ET.tostring(root, encoding="unicode")

@@ -1,5 +1,5 @@
 [project]
-name = "beat-edl"
+name = "davinci-auto-marker"
 version = "0.2.0"
 description = "Detect beats, drops, and song sections in audio and export timeline markers for Resolve, FCP, and Premiere"
 readme = "README.md"
@@ -31,7 +31,7 @@ stems = [
 ]
 
 [project.scripts]
-beat-edl = "davinci_auto_marker.cli:main"
+davinci-auto-marker = "davinci_auto_marker.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/wiyw/davinci-auto-marker"

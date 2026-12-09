@@ -1,4 +1,4 @@
-"""Output-format dispatch for beat-edl."""
+"""Output-format dispatch for davinci-auto-marker."""
 
 from __future__ import annotations
 

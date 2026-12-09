@@ -225,7 +225,9 @@ def test_cli_stems_fallback_hint(
     audio = click_track(seconds=2.0)
 
     def fail(*args, **kwargs):
-        raise MissingStemsDependency("demucs is missing; install beat-edl[stems]")
+        raise MissingStemsDependency(
+            "demucs is missing; install davinci-auto-marker[stems]"
+        )
 
     monkeypatch.setattr("davinci_auto_marker.cli.analyse", fail)
     result = main([str(audio), "--stems", "-o", str(tmp_path / "x.edl")])

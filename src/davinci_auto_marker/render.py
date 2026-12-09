@@ -1,4 +1,4 @@
-"""Rich terminal rendering for the beat-edl CLI."""
+"""Rich terminal rendering for the davinci-auto-marker CLI."""
 
 from __future__ import annotations
 
@@ -125,7 +125,9 @@ def print_summary(
 ) -> None:
     rate = TimecodeRate.from_fps(fps)
     display_start = rate.frames_to_timecode(rate.timecode_to_frames(start_tc))
-    table = Table(title="beat-edl", show_header=False, box=None, pad_edge=False)
+    table = Table(
+        title="davinci-auto-marker", show_header=False, box=None, pad_edge=False
+    )
     table.add_column("field", style="dim", no_wrap=True)
     table.add_column("value", overflow="fold")
     table.add_row("Source", escape(str(analysis.audio_path)))

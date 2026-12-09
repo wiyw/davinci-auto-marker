@@ -134,4 +134,4 @@ def test_stems_missing_dependency_has_install_hint(
         analyse(audio, stems=True)
 
     assert "demucs" in str(excinfo.value)
-    assert "beat-edl[stems]" in str(excinfo.value)
+    assert "davinci-auto-marker[stems]" in str(excinfo.value)

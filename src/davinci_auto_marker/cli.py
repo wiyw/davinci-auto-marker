@@ -1,4 +1,4 @@
-"""Command line entry point for beat-edl."""
+"""Command line entry point for davinci-auto-marker."""
 
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def parse_time_value(text: str) -> float:
 def build_parser() -> argparse.ArgumentParser:
     supported = ", ".join(f"{fps:g}" for fps in SUPPORTED_FPS)
     parser = argparse.ArgumentParser(
-        prog="beat-edl",
+        prog="davinci-auto-marker",
         description=(
             "Detect musical beats, drops, and sections in an audio file and "
             "export timeline markers for DaVinci Resolve, Final Cut Pro, and "
@@ -83,10 +83,10 @@ def build_parser() -> argparse.ArgumentParser:
         ),
         epilog=(
             "Examples:\n"
-            "  uvx beat-edl track.wav\n"
-            "  uvx beat-edl track.wav --fps 29.97 --mode adaptive\n"
-            "  uvx beat-edl track.wav --format otio --video-placeholders\n"
-            "  uvx beat-edl track.wav --in 0:32 --out 1:48 --offset-ms -15"
+            "  davinci-auto-marker track.wav\n"
+            "  davinci-auto-marker track.wav --fps 29.97 --mode adaptive\n"
+            "  davinci-auto-marker track.wav --format otio --video-placeholders\n"
+            "  davinci-auto-marker track.wav --in 0:32 --out 1:48 --offset-ms -15"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

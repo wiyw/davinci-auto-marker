@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/wiyw/davinci-auto-marker/actions/workflows/ci.yml/badge.svg)](https://github.com/wiyw/davinci-auto-marker/actions/workflows/ci.yml)
 
-`beat-edl` is the command-line interface from the `davinci-auto-marker` project
-(Python package: `davinci_auto_marker`). It turns an audio file into
-frame-accurate timeline markers for **DaVinci Resolve**, **Final Cut Pro**, and
-**Premiere Pro**. It detects beats, estimates musical sections, finds drops and
-build-ups, and exports markers that stay locked to the music when you slide or
-trim the audio clip.
+`davinci-auto-marker` turns an audio file into frame-accurate timeline markers
+for **DaVinci Resolve**, **Final Cut Pro**, and **Premiere Pro**. It detects
+beats, estimates musical sections, finds drops and build-ups, and exports
+markers that stay locked to the music when you slide or trim the audio clip.
+The installed command is `davinci-auto-marker` (Python package:
+`davinci_auto_marker`).
 
 - Detects tempo, beats, local energy, spectral flux, and spectral contrast with
   [librosa](https://librosa.org/).
@@ -20,26 +20,26 @@ trim the audio clip.
 
 ## Quickstart with uvx
 
-Until `beat-edl` is published on PyPI, run it directly from GitHub:
+Until `davinci-auto-marker` is published on PyPI, run it directly from GitHub:
 
 ```bash
-uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav
-uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --fps 29.97 --mode adaptive
-uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --format otio --video-placeholders
-uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --format fcpxml --fps 25
+uvx --from git+https://github.com/wiyw/davinci-auto-marker davinci-auto-marker song.wav
+uvx --from git+https://github.com/wiyw/davinci-auto-marker davinci-auto-marker song.wav --fps 29.97 --mode adaptive
+uvx --from git+https://github.com/wiyw/davinci-auto-marker davinci-auto-marker song.wav --format otio --video-placeholders
+uvx --from git+https://github.com/wiyw/davinci-auto-marker davinci-auto-marker song.wav --format fcpxml --fps 25
 ```
 
 Install it as a tool if you use it often:
 
 ```bash
 uv tool install git+https://github.com/wiyw/davinci-auto-marker
-beat-edl song.wav
+davinci-auto-marker song.wav
 ```
 
 Optional drum isolation needs the `stems` extra:
 
 ```bash
-uvx --from "beat-edl[stems] @ git+https://github.com/wiyw/davinci-auto-marker" beat-edl song.wav --stems
+uvx --from "davinci-auto-marker[stems] @ git+https://github.com/wiyw/davinci-auto-marker" davinci-auto-marker song.wav --stems
 ```
 
 From a checkout:
@@ -48,7 +48,7 @@ From a checkout:
 git clone https://github.com/wiyw/davinci-auto-marker.git
 cd davinci-auto-marker
 uv sync
-uv run beat-edl song.wav
+uv run davinci-auto-marker song.wav
 ```
 
 ## DaVinci Resolve import
