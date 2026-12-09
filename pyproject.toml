@@ -1,0 +1,62 @@
+[project]
+name = "beat-edl"
+version = "0.2.0"
+description = "Detect beats, drops, and song sections in audio and export timeline markers for Resolve, FCP, and Premiere"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Greyson", email = "207949873+wiyw@users.noreply.github.com" }
+]
+keywords = ["beats", "edl", "otio", "fcpxml", "davinci-resolve", "markers"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Multimedia :: Video :: Non-Linear Editor",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "librosa>=1.0.1",
+    "numpy>=2.5.5",
+    "opentimelineio>=0.18.1",
+    "rich>=15.0.0",
+    "soundfile>=0.14.0",
+]
+
+[project.optional-dependencies]
+stems = [
+    "demucs>=4.0.0",
+]
+
+[project.scripts]
+beat-edl = "davinci_auto_marker.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wiyw/davinci-auto-marker"
+Repository = "https://github.com/wiyw/davinci-auto-marker"
+Issues = "https://github.com/wiyw/davinci-auto-marker/issues"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "davinci_auto_marker"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
