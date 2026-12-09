@@ -179,11 +179,12 @@ def test_drop_frame_edl_structure() -> None:
     )
 
 
-def test_23976_edl_is_drop_frame() -> None:
+def test_23976_edl_is_non_drop() -> None:
     markers = build_markers(make_analysis())
     lines = build_edl("song Beats", markers, 23.976).splitlines()
-    assert lines[1] == "FCM: DROP FRAME"
-    assert ";" in lines[3]
+    assert lines[1] == "FCM: NON-DROP FRAME"
+    assert ";" not in lines[3]
+    assert lines[3].split()[6] == "01:00:00:00"
 
 
 @pytest.mark.parametrize("fps", [24.0, 25.0, 30.0, 50.0, 60.0])

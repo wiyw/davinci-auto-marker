@@ -85,6 +85,24 @@ def test_fcpxml_drop_frame_metadata(click_track, tmp_path: Path) -> None:
     assert markers_xml[0].attrib["duration"] == "1001/30000s"
 
 
+def test_fcpxml_23976_is_non_drop(click_track, tmp_path: Path) -> None:
+    audio = click_track(seconds=2.0)
+    analysis = analyse(audio, division=4, mode="fixed")
+    markers = build_markers(analysis)
+    destination = tmp_path / "23976.fcpxml"
+
+    write_fcpxml(destination, analysis, markers, 23.976, "01:00:00:00")
+    root = _parse(destination)
+
+    fmt = root.find(".//format")
+    assert fmt is not None
+    assert fmt.attrib["frameDuration"] == "1001/24000s"
+
+    sequence = root.find(".//sequence")
+    assert sequence is not None
+    assert sequence.attrib["tcFormat"] == "NDF"
+
+
 def test_fcpxml_empty_markers_still_valid(click_track, tmp_path: Path) -> None:
     audio = click_track(seconds=2.0)
     analysis = analyse(audio, division=1, mode="fixed")

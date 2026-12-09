@@ -39,7 +39,7 @@ def test_nominal_fps(fps: float, expected: int) -> None:
 @pytest.mark.parametrize(
     ("fps", "drop", "drop_frames"),
     [
-        (23.976, True, 2),
+        (23.976, False, 0),
         (24.0, False, 0),
         (25.0, False, 0),
         (29.97, True, 2),
@@ -66,8 +66,8 @@ def test_normalize_fps_snaps_and_rejects() -> None:
 @pytest.mark.parametrize(
     ("fps", "seconds", "expected"),
     [
-        (23.976, 0.0, "00:00:00;00"),
-        (23.976, 1.0, "00:00:01;00"),
+        (23.976, 0.0, "00:00:00:00"),
+        (23.976, 1.0, "00:00:01:00"),
         (24.0, 1.5, "00:00:01:12"),
         (25.0, 2.04, "00:00:02:01"),
         (29.97, 1.0, "00:00:01;00"),
@@ -125,9 +125,19 @@ def test_drop_frame_skipped_labels_rejected(timecode: str) -> None:
         timecode_to_frames(timecode, 29.97)
 
 
-def test_drop_frame_validator_guards_integer_rates() -> None:
+def test_drop_frame_validator_guards_non_drop_rates() -> None:
+    for fps in (23.976, 24.0, 25.0, 30.0, 50.0, 60.0):
+        with pytest.raises(ValueError):
+            TimecodeRate.from_fps(fps, drop_frame=True)
+
+
+def test_23976_is_non_drop_frame() -> None:
+    rate = TimecodeRate.from_fps(23.976)
+    assert rate.drop_frame is False
+    assert rate.separator == ":"
+    assert rate.frames_to_timecode(24) == "00:00:01:00"
     with pytest.raises(ValueError):
-        TimecodeRate.from_fps(30.0, drop_frame=True)
+        rate.timecode_to_frames("00:00:01;00")
 
 
 @pytest.mark.parametrize("fps", DROP_FRAME_FPS)

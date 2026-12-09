@@ -17,7 +17,7 @@ SUPPORTED_FPS: tuple[float, ...] = (
     59.94,
     60.0,
 )
-DROP_FRAME_FPS: tuple[float, ...] = (23.976, 29.97, 59.94)
+DROP_FRAME_FPS: tuple[float, ...] = (29.97, 59.94)
 
 _TIMECODE_RE = re.compile(r"^(\d{2,}):([0-5]\d):([0-5]\d)([:;])(\d{2})$")
 
@@ -62,7 +62,7 @@ def drop_count(fps: float) -> int:
     """Frame numbers skipped per minute in drop-frame timecode."""
     if not is_drop_frame(fps):
         return 0
-    # 2 for 24/30, 4 for 60.
+    # 2 for 29.97, 4 for 59.94.
     return max(1, int(math.floor(nominal_fps(fps) / 15 + 0.5)))
 
 
@@ -182,6 +182,10 @@ def timecode_to_frames(
     rate = TimecodeRate.from_fps(
         fps, detected_drop if drop_frame is None else drop_frame
     )
+    if detected_drop and not rate.drop_frame:
+        raise ValueError(
+            f"{timecode!r} uses drop-frame separators, but {rate.fps:g} fps is non-drop"
+        )
     if ff_i >= rate.nominal:
         raise ValueError(
             f"frame {ff_i:02d} is out of range for {rate.fps:g} fps "

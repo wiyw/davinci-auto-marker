@@ -1,11 +1,13 @@
-# beat-edl
+# davinci-auto-marker
 
 [![CI](https://github.com/wiyw/davinci-auto-marker/actions/workflows/ci.yml/badge.svg)](https://github.com/wiyw/davinci-auto-marker/actions/workflows/ci.yml)
 
-Turn an audio file into frame-accurate timeline markers for **DaVinci Resolve**,
-**Final Cut Pro**, and **Premiere Pro**. `beat-edl` detects beats, estimates
-musical sections, finds drops and build-ups, and exports markers that stay
-locked to the music when you slide or trim the audio clip.
+`beat-edl` is the command-line interface from the `davinci-auto-marker` project
+(Python package: `davinci_auto_marker`). It turns an audio file into
+frame-accurate timeline markers for **DaVinci Resolve**, **Final Cut Pro**, and
+**Premiere Pro**. It detects beats, estimates musical sections, finds drops and
+build-ups, and exports markers that stay locked to the music when you slide or
+trim the audio clip.
 
 - Detects tempo, beats, local energy, spectral flux, and spectral contrast with
   [librosa](https://librosa.org/).
@@ -18,26 +20,26 @@ locked to the music when you slide or trim the audio clip.
 
 ## Quickstart with uvx
 
-Run it without installing anything:
+Until `beat-edl` is published on PyPI, run it directly from GitHub:
 
 ```bash
-uvx beat-edl song.wav
-uvx beat-edl song.wav --fps 29.97 --mode adaptive
-uvx beat-edl song.wav --format otio --video-placeholders
-uvx beat-edl song.wav --format fcpxml --fps 25
+uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav
+uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --fps 29.97 --mode adaptive
+uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --format otio --video-placeholders
+uvx --from git+https://github.com/wiyw/davinci-auto-marker beat-edl song.wav --format fcpxml --fps 25
 ```
 
 Install it as a tool if you use it often:
 
 ```bash
-uv tool install beat-edl
+uv tool install git+https://github.com/wiyw/davinci-auto-marker
 beat-edl song.wav
 ```
 
 Optional drum isolation needs the `stems` extra:
 
 ```bash
-uvx --from 'beat-edl[stems]' beat-edl song.wav --stems
+uvx --from "beat-edl[stems] @ git+https://github.com/wiyw/davinci-auto-marker" beat-edl song.wav --stems
 ```
 
 From a checkout:
@@ -83,10 +85,11 @@ clips on V1 at each marker cut, which is useful as a rough assembly guide.
 
 ## Timecode
 
-- Integer rates (`24`, `25`, `30`, `50`, `60`) use non-drop-frame timecode with
-  `:` separators.
-- Fractional rates (`23.976`, `29.97`, `59.94`) use drop-frame timecode with `;`
-  separators and the correct skipped frame numbers.
+- `29.97` and `59.94` use true drop-frame timecode with `;` separators and the
+  correct skipped frame numbers.
+- All other supported rates use non-drop-frame timecode with `:` separators.
+  This includes the integer rates (`24`, `25`, `30`, `50`, `60`) and `23.976`
+  (24000/1001), which is always NDF in SMPTE and Resolve workflows.
 - Drop-frame is applied automatically from `--fps`; the EDL header records
   `FCM: DROP FRAME` or `FCM: NON-DROP FRAME`.
 
